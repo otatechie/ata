@@ -18,14 +18,26 @@ function onScroll() {
 function onResize() {
   if (window.innerWidth >= 768) open.value = false
 }
+// Escape backs out of the open menu: it is the expected way out of anything
+// overlaying the page, and the toggle is easy to lose track of once it is open.
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && open.value) {
+    open.value = false
+    toggle.value?.focus()
+  }
+}
+const toggle = ref<HTMLButtonElement | null>(null)
+
 onMounted(() => {
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', onResize)
+  window.addEventListener('keydown', onKeydown)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
   window.removeEventListener('resize', onResize)
+  window.removeEventListener('keydown', onKeydown)
 })
 
 // These routes open with a dark hero the header can float over. Everywhere else
@@ -46,7 +58,7 @@ const solid = computed(() => !overHero.value || scrolled.value || open.value)
       : 'border-b border-transparent bg-transparent'"
   >
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-      <a href="/" class="flex items-center gap-3" aria-label="Africa Transition Advisors home">
+      <NuxtLink to="/" class="flex items-center gap-3" aria-label="Africa Transition Advisors home">
         <img
           :src="solid ? '/brand/symbol.svg' : '/brand/symbol-white.svg'"
           alt=""
@@ -58,34 +70,36 @@ const solid = computed(() => !overHero.value || scrolled.value || open.value)
           alt="Africa Transition Advisors"
           class="h-5 w-auto sm:h-6 md:h-7"
         >
-      </a>
+      </NuxtLink>
 
       <nav aria-label="Main" class="hidden items-center gap-8 md:flex">
-        <a
+        <NuxtLink
           v-for="link in links"
           :key="link.href"
-          :href="link.href"
+          :to="link.href"
           class="text-sm font-medium transition-colors"
           :class="solid
             ? 'text-earth-600 hover:text-brand-800'
             : 'text-white/90 drop-shadow hover:text-white'"
         >
           {{ link.label }}
-        </a>
-        <a
-          href="/contact"
+        </NuxtLink>
+        <NuxtLink
+          to="/contact"
           class="btn-primary px-5 py-2.5 text-sm"
         >
           Get in touch
-        </a>
+        </NuxtLink>
       </nav>
 
       <button
+        ref="toggle"
         class="relative flex h-11 w-11 items-center justify-center rounded-full border transition-colors md:hidden"
         :class="solid
           ? 'border-earth-200 bg-white text-earth-800'
           : 'border-white/30 bg-white/10 text-white backdrop-blur-sm'"
         :aria-expanded="open"
+        aria-controls="mobile-nav"
         aria-label="Toggle navigation"
         @click="open = !open"
       >
@@ -112,23 +126,23 @@ const solid = computed(() => !overHero.value || scrolled.value || open.value)
       leave-active-class="transition duration-150 ease-in"
       leave-to-class="-translate-y-2 opacity-0"
     >
-      <nav aria-label="Mobile" v-if="open" class="border-t border-earth-200 bg-earth-50 px-6 pb-5 pt-2 md:hidden">
-        <a
+      <nav v-if="open" id="mobile-nav" aria-label="Mobile" class="border-t border-earth-200 bg-earth-50 px-6 pb-5 pt-2 md:hidden">
+        <NuxtLink
           v-for="link in links"
           :key="link.href"
-          :href="link.href"
+          :to="link.href"
           class="block border-b border-earth-200/70 py-3 text-base font-medium text-earth-800"
           @click="open = false"
         >
           {{ link.label }}
-        </a>
-        <a
-          href="/contact"
+        </NuxtLink>
+        <NuxtLink
+          to="/contact"
           class="btn-primary mt-4 w-full px-5 py-3 text-sm"
           @click="open = false"
         >
           Get in touch
-        </a>
+        </NuxtLink>
       </nav>
     </Transition>
   </header>

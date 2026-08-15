@@ -31,6 +31,9 @@
   --color-earth-50: #f9fafb;
   --color-earth-100: #f2f4f7;
   --color-earth-200: #e3e7ed;
+  /* 400 exists for form control borders: earth-200 is only 1.24:1 on white, and
+     WCAG 1.4.11 wants 3:1 for a boundary that tells you where the field is. */
+  --color-earth-400: #878fa0;
   --color-earth-600: #5b6675;
   --color-earth-800: #2f3846;
   --color-earth-900: #1a202b;

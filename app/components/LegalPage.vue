@@ -8,7 +8,7 @@ defineProps<{
 <template>
   <article class="bg-white">
     <div class="mx-auto max-w-3xl px-6 pb-24 pt-32 sm:pt-40">
-      <h1 class="text-3xl font-bold tracking-tight text-earth-900 sm:text-4xl">
+      <h1 class="text-4xl font-bold tracking-tight text-earth-900 sm:text-5xl">
         {{ title }}
       </h1>
       <p class="mt-4 text-sm text-earth-600">Last updated: {{ lastUpdated }}</p>
@@ -30,10 +30,12 @@ defineProps<{
 </template>
 
 <style scoped>
+/* 1.5rem, matching the h3 step elsewhere: at 1.25rem these sat only a shade
+   above the 1rem body and read as bold paragraphs rather than section breaks. */
 .legal-body :deep(h2) {
   margin-top: 2.5rem;
   margin-bottom: 0.75rem;
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-weight: 600;
   color: var(--color-earth-900);
 }

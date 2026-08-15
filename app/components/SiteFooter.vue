@@ -56,12 +56,12 @@ const year = new Date().getFullYear()
           </p>
           <ul class="mt-4 sm:mt-5">
             <li v-for="link in links" :key="link.href">
-              <a
-                :href="link.href"
+              <NuxtLink
+                :to="link.href"
                 class="-mx-2 block rounded px-2 py-2.5 text-sm text-brand-200/80 underline decoration-transparent decoration-1 underline-offset-4 transition-all hover:text-white hover:decoration-gold-500/70"
               >
                 {{ link.label }}
-              </a>
+              </NuxtLink>
             </li>
           </ul>
         </nav>
@@ -73,12 +73,12 @@ const year = new Date().getFullYear()
           </p>
           <ul class="mt-4 sm:mt-5">
             <li v-for="practice in practices" :key="practice">
-              <a
-                href="/#services"
+              <NuxtLink
+                to="/#services"
                 class="-mx-2 block rounded px-2 py-2.5 text-sm text-brand-200/80 underline decoration-transparent decoration-1 underline-offset-4 transition-all hover:text-white hover:decoration-gold-500/70"
               >
                 {{ practice }}
-              </a>
+              </NuxtLink>
             </li>
           </ul>
         </div>
@@ -118,8 +118,10 @@ const year = new Date().getFullYear()
             </NuxtLink>
           </li>
           <li>
+            <!-- #top, not "/": this was reloading the whole document instead of
+                 scrolling, and did nothing useful when already on the home page. -->
             <a
-              href="/"
+              href="#top"
               class="group inline-flex items-center gap-1.5 rounded px-2 py-2 text-xs text-brand-200/60 underline decoration-transparent decoration-1 underline-offset-4 transition-all hover:text-white hover:decoration-gold-500/70"
             >
               Back to top

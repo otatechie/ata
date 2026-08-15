@@ -3,17 +3,14 @@ import { services } from '~/data/services'
 
 const approach = [
   {
-    step: '01',
     title: 'Diagnose',
     body: 'We start with the policy, market, and technical realities on the ground, not a template. Every engagement begins with a clear-eyed assessment of what is actually feasible.'
   },
   {
-    step: '02',
     title: 'Structure',
     body: 'We translate strategy into bankable structures: financial models, regulatory pathways, and risk allocation that investors and development partners can act on.'
   },
   {
-    step: '03',
     title: 'Mobilise',
     body: 'We connect projects to the right capital and partners, and build the institutional capacity clients need to deliver and sustain results beyond our involvement.'
   }
@@ -67,33 +64,11 @@ const approach = [
 
     <!-- Approach -->
     <section aria-labelledby="approach-heading" id="approach" class="border-b border-earth-200 bg-white">
-      <div class="mx-auto max-w-6xl px-6 py-16 sm:py-24">
+      <ApproachSteps :steps="approach">
         <h2 id="approach-heading" class="max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
           From diagnosis to delivery.
         </h2>
-
-        <ol class="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-3">
-          <li
-            v-for="(item, i) in approach"
-            :key="item.step"
-            class="relative flex flex-col"
-          >
-            <!-- Connector: runs between steps, not past the last one -->
-            <span
-              v-if="i < approach.length - 1"
-              class="absolute left-12 right-0 top-5 hidden h-px bg-linear-to-r from-gold-500/60 to-earth-200 sm:block"
-              aria-hidden="true"
-            />
-
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-800 text-xs font-bold tabular-nums text-gold-400">
-              {{ item.step }}
-            </span>
-
-            <h3 class="mt-6 text-xl font-semibold tracking-tight text-earth-900">{{ item.title }}</h3>
-            <p class="mt-3 max-w-sm text-base leading-relaxed text-earth-600">{{ item.body }}</p>
-          </li>
-        </ol>
-      </div>
+      </ApproachSteps>
     </section>
 
     <!-- Contact -->
