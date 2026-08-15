@@ -109,7 +109,7 @@ onBeforeUnmount(() => {
               <h3 class="text-xl font-semibold tracking-tight text-earth-900 sm:text-2xl">
                 {{ item.title }}
               </h3>
-              <p class="mt-2 text-base leading-relaxed text-earth-800 sm:text-lg">
+              <p class="mt-2 text-sm leading-relaxed text-earth-800 sm:text-lg">
                 {{ item.body }}
               </p>
             </div>

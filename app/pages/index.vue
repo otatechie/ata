@@ -30,7 +30,9 @@ const approach = [
             Advisory built for the realities of African energy markets.
           </h2>
         </div>
-        <div class="space-y-5 text-lg leading-relaxed text-earth-600">
+        <!-- 14px on phones: at 18px these three paragraphs run 625px on a 375px
+             screen, more than a full viewport of unbroken text before anything else. -->
+        <div class="space-y-5 text-sm leading-relaxed text-earth-600 sm:text-lg">
           <p>
             The transition to clean energy is not only a technical challenge. It is a
             question of policy design, project structuring, and access to the right
@@ -78,7 +80,7 @@ const approach = [
           <h2 id="contact-heading" class="text-3xl font-bold tracking-tight sm:text-4xl">
             Let's talk about your transition.
           </h2>
-          <p class="mt-5 max-w-md text-lg leading-relaxed text-brand-100">
+          <p class="mt-5 max-w-md text-sm leading-relaxed text-brand-100 sm:text-lg">
             Whether you are shaping national policy, structuring a project, or seeking
             climate finance, we would like to hear what you are working on.
           </p>

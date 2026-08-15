@@ -68,7 +68,7 @@ async function onSubmit() {
       <h1 class="text-balance text-4xl font-bold tracking-tight text-earth-900 sm:text-5xl">
         Let's talk about your transition.
       </h1>
-      <p class="mt-5 text-pretty text-base leading-relaxed text-earth-600">
+      <p class="mt-5 text-pretty text-sm leading-relaxed text-earth-600 sm:text-base">
         Whether you are shaping national policy, structuring a project, or seeking
         climate finance, we would like to hear what you are working on.
       </p>
@@ -194,7 +194,7 @@ async function onSubmit() {
                  placeholder to visitors. Removed rather than invented: it is a
                  promise to prospective clients and needs ATA to agree the number. -->
 
-            <p class="text-xs leading-relaxed text-earth-600">
+            <p class="text-sm leading-relaxed text-earth-600 sm:text-xs">
               By sending a message you agree to our
               <NuxtLink
                 to="/privacy"
